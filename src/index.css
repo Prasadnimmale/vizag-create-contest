@@ -65,6 +65,17 @@ button, a {
   font-optical-sizing: auto;
 }
 
+/* Keep dark luxury styling when browser autofills form inputs */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #101014 inset !important;
+  -webkit-text-fill-color: #F8F6F0 !important;
+  caret-color: #F8F6F0;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 section[id] {
   scroll-margin-top: 4.75rem;
 }
