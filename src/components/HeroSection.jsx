@@ -20,12 +20,12 @@ export default function HeroSection({ onOpenCreatorKit }) {
           aria-hidden="true"
           className="h-full w-full object-cover object-[78%_center] sm:object-center"
         />
-        {/* Clean neutral black scrim for luxury readability */}
+        {/* Subtle left-weighted dark scrim so right-side RK Beach & waves stay crisp and vivid */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(95deg, rgba(11, 11, 13, 0.72) 0%, rgba(11, 11, 13, 0.42) 55%, rgba(11, 11, 13, 0.22) 100%)',
+              'linear-gradient(95deg, rgba(11, 11, 13, 0.62) 0%, rgba(11, 11, 13, 0.28) 52%, rgba(11, 11, 13, 0.08) 100%)',
           }}
         />
       </div>
