@@ -37,7 +37,7 @@ export default function HeroSection({ onOpenCreatorKit }) {
           <h1 className="text-[34px] sm:text-[50px] md:text-[56px] lg:text-[68px] xl:text-[74px] font-bold uppercase tracking-tight leading-[1.06] text-[var(--text-ivory)] drop-shadow-[0_6px_24px_rgba(0,0,0,0.45)] break-words">
             <span className="block animate-hero-line-1">VIZAG</span>
             <span className="block animate-hero-line-2">
-              CREATOR CONTEST
+              CREATOR'S CONTEST
             </span>
           </h1>
 
@@ -60,7 +60,7 @@ export default function HeroSection({ onOpenCreatorKit }) {
               }}
               className="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-[var(--gold)] px-6 sm:px-7 py-3.5 sm:py-4 text-sm sm:text-base font-semibold uppercase tracking-wide text-[#0B0B0D] shadow-[0_12px_30px_rgba(212,175,55,0.34)] hover:bg-[var(--gold-bright)] transition-all hover:-translate-y-0.5"
             >
-              REGISTER FOR THE CONTEST
+              REGISTER AS A CONTESTANT
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
 
@@ -69,7 +69,7 @@ export default function HeroSection({ onOpenCreatorKit }) {
               className="inline-flex items-center justify-center gap-2.5 rounded-xl border border-[var(--border-gold)] bg-black/45 backdrop-blur-md px-6 sm:px-7 py-3.5 sm:py-4 text-sm sm:text-base font-semibold uppercase tracking-wide text-[var(--text-ivory)] hover:bg-[var(--gold)] hover:text-[#0B0B0D] transition-all hover:-translate-y-0.5"
             >
               <Info className="h-4 w-4 text-[var(--gold-bright)] group-hover:text-[#0B0B0D]" />
-              MORE DETAILS
+              CONTEST GUIDELINES
             </a>
           </div>
 

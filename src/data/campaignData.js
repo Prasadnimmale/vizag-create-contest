@@ -52,7 +52,7 @@ export const CHALLENGE_PILLARS = [
     tag: 'Open to Vizag',
     title: 'Every Creator Welcome',
     description:
-      'From seasoned cinematic reel makers to first-time college storytellers — original ideas matter more than follower count.',
+      'From first-time college storytellers to seasoned cinematic reel makers — original ideas matter more than follower count.',
   },
   {
     tag: 'Short-Form Focus',
@@ -86,18 +86,25 @@ export const PARTICIPATION_STEPS = [
     step: '02',
     title: 'Conceptualize & Film in Vizag',
     description:
-      'Produce an original 30–60 second vertical Reel highlighting My City Coupons through comedy, cinema, food, or lifestyle.',
+      'Produce an original 30sec–2min vertical Reel highlighting My City Coupons through comedy, cinema, food, or lifestyle.',
     meta: 'Production',
   },
   {
     step: '03',
-    title: 'Publish with Official Tags',
+    title: 'Publish per Creator Kit Guidelines',
     description:
-      'Post your Reel publicly on Instagram using #MyCityCouponsVizag and tagging @MyCityCoupons during the live campaign window.',
-    meta: 'Submission',
+      'Create and publish your content on Instagram following the official Creator Kit format, brand assets, and publishing instructions.',
+    meta: 'Publishing',
   },
   {
     step: '04',
+    title: 'Submit Your Work Using Submission Link',
+    description:
+      'Once your Instagram content is published, submit your work using the official submission link along with your details and Reel URL to complete your contest entry.',
+    meta: 'Submission',
+  },
+  {
+    step: '05',
     title: 'Shortlisting & Grand Recognition',
     description:
       'Entries undergo official jury review across main and special award categories, culminating in city-level creator honors.',
@@ -272,7 +279,7 @@ export const CREATOR_KIT_ITEMS = [
     title: 'Vertical Video Standards',
     points: [
       'Aspect Ratio: 9:16 Vertical (1080 × 1920 px)',
-      'Recommended Length: 30 to 60 seconds',
+      'Recommended Length: 30sec–2min',
       'Clean audio, crisp captions, no third-party watermarks',
     ],
   },

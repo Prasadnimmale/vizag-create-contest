@@ -81,30 +81,30 @@ export default function ChallengeSections() {
               eyebrow="Participation Roadmap"
               title="How to"
               highlight="Participate"
-              description="Four straightforward steps from concept to city-wide recognition. Prepare your story now ahead of the official launch announcement."
+              description="Five straightforward steps from concept to city-wide recognition. Prepare your story now ahead of the official launch announcement."
             />
           </ScrollReveal>
 
           <div className="mt-16 relative">
             <div
-              className="hidden lg:block absolute top-11 left-[12%] right-[12%] h-[2px] bg-gradient-to-r from-[var(--border-dark)] via-[var(--gold)]/60 to-[var(--border-dark)]"
+              className="hidden lg:block absolute top-11 left-[10%] right-[10%] h-[2px] bg-gradient-to-r from-[var(--border-dark)] via-[var(--gold)]/60 to-[var(--border-dark)]"
               aria-hidden="true"
             />
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
               {PARTICIPATION_STEPS.map((item, idx) => (
-                <ScrollReveal key={item.step} delay={idx * 90}>
-                  <div className="relative h-full rounded-2xl border border-[var(--border-dark)] bg-[var(--bg-card)] p-6 sm:p-7 transition-all duration-300 hover:border-[var(--border-gold)] hover:-translate-y-1">
-                    <div className="flex items-center justify-between mb-6">
-                      <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--gold)] text-base font-bold text-[#0B0B0D] shadow-[0_6px_20px_rgba(212,175,55,0.28)]">
+                <ScrollReveal key={item.step} delay={idx * 80}>
+                  <div className="relative h-full rounded-2xl border border-[var(--border-dark)] bg-[var(--bg-card)] p-5 sm:p-6 transition-all duration-300 hover:border-[var(--border-gold)] hover:-translate-y-1">
+                    <div className="flex items-center justify-between gap-2 mb-5">
+                      <div className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--gold)] text-sm font-bold text-[#0B0B0D] shadow-[0_6px_20px_rgba(212,175,55,0.28)]">
                         {item.step}
                       </div>
-                      <span className="rounded-full border border-[var(--border-gold)] bg-[var(--gold-soft)] px-3 py-1 text-xs font-medium text-[var(--gold-bright)]">
+                      <span className="rounded-full border border-[var(--border-gold)] bg-[var(--gold-soft)] px-2.5 py-1 text-[11px] font-medium text-[var(--gold-bright)]">
                         {item.meta}
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-bold text-[var(--text-ivory)]">
+                    <h3 className="text-base sm:text-lg font-bold text-[var(--text-ivory)] leading-snug">
                       {item.title}
                     </h3>
                     <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
