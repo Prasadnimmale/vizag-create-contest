@@ -335,20 +335,11 @@ export default function CreatorKitPage({ onBackHome }) {
                             <option value="Instagram" className="bg-[#141418] text-[#F8F6F0]">
                               Instagram
                             </option>
-                            <option value="YouTube" className="bg-[#141418] text-[#F8F6F0]">
-                              YouTube
-                            </option>
                             <option value="Facebook" className="bg-[#141418] text-[#F8F6F0]">
                               Facebook
                             </option>
-                            <option value="X (Twitter)" className="bg-[#141418] text-[#F8F6F0]">
-                              X (Twitter)
-                            </option>
-                            <option value="Snapchat" className="bg-[#141418] text-[#F8F6F0]">
-                              Snapchat
-                            </option>
-                            <option value="Other" className="bg-[#141418] text-[#F8F6F0]">
-                              Other
+                            <option value="WhatsApp" className="bg-[#141418] text-[#F8F6F0]">
+                              WhatsApp
                             </option>
                           </select>
                           <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--text-muted)]" />
