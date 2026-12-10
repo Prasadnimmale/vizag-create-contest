@@ -223,6 +223,8 @@ export default function CreatorKitPage({ onBackHome }) {
                             id="reg-name"
                             type="text"
                             required
+                            spellCheck={false}
+                            autoCorrect="off"
                             placeholder="Enter your full name"
                             value={formData.fullName}
                             onChange={(e) =>
@@ -243,6 +245,8 @@ export default function CreatorKitPage({ onBackHome }) {
                             id="reg-city"
                             type="text"
                             required
+                            spellCheck={false}
+                            autoCorrect="off"
                             placeholder="Enter your city"
                             value={formData.city}
                             onChange={(e) =>
@@ -266,6 +270,7 @@ export default function CreatorKitPage({ onBackHome }) {
                             id="reg-phone"
                             type="tel"
                             required
+                            spellCheck={false}
                             placeholder="Enter your phone number"
                             value={formData.phone}
                             onChange={(e) =>
@@ -286,6 +291,9 @@ export default function CreatorKitPage({ onBackHome }) {
                             id="reg-email"
                             type="email"
                             required
+                            spellCheck={false}
+                            autoCorrect="off"
+                            autoCapitalize="none"
                             placeholder="Enter your email"
                             value={formData.email}
                             onChange={(e) =>
@@ -357,6 +365,9 @@ export default function CreatorKitPage({ onBackHome }) {
                             id="reg-handle"
                             type="text"
                             required
+                            spellCheck={false}
+                            autoCorrect="off"
+                            autoCapitalize="none"
                             placeholder="Enter your handle name"
                             value={formData.socialHandle}
                             onChange={(e) =>
