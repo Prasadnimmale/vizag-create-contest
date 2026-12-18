@@ -123,7 +123,7 @@ export const PRIZE_TIERS = [
     featured: true,
     perks: [
       'Official Winner Trophy',
-      'Official AKUVEERA × My City Coupons Certificate',
+      'Official  Certificate',
       'Priority Brand Collaboration Opportunity',
       'Featured Spotlight Across Campaign Channels',
     ],
@@ -162,7 +162,7 @@ export const PRIZE_TIERS = [
     id: 'top-certified',
     rank: 'TOP 20',
     badge: 'City Merit List',
-    title: 'Top 10–20 Certified Creators',
+    title: 'Top 20 Certified Creators',
     prizeAmount: null,
     prizeSublabel: 'Certificates & Recognition',
     featured: false,
