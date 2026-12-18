@@ -40,7 +40,7 @@ export default function PrizesAndAwards() {
               eyebrow="Rewards & Recognition"
               title="Official"
               highlight="Prize Structure"
-              description="Celebrating excellence across Vizag’s creator community. Exact cash prize figures will be announced upon official Phase 2 launch."
+              description="Celebrating excellence across Vizag’s creator community with official cash prizes, trophies, and certified creator recognition."
             />
           </ScrollReveal>
 
@@ -94,22 +94,31 @@ export default function PrizesAndAwards() {
                       </h3>
 
                       <div
-                        className={`mt-4 rounded-xl border border-dashed px-3.5 py-2.5 ${
+                        className={`mt-4 rounded-xl border px-4 py-3.5 ${
                           isGrand
-                            ? 'border-[var(--gold)]/60 bg-black/40'
-                            : 'border-[var(--border-dark)] bg-[var(--bg-charcoal)]'
+                            ? 'border-[var(--gold)]/70 bg-black/50 shadow-[inset_0_1px_12px_rgba(212,175,55,0.12)]'
+                            : 'border-[var(--border-gold)]/45 bg-[var(--bg-charcoal)]'
                         }`}
                       >
-                        <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
-                          Reward Package (TBD)
-                        </p>
-                        <p
-                          className={`mt-0.5 text-sm font-bold ${
-                            isGrand ? 'text-[var(--gold-bright)]' : 'text-[var(--text-ivory)]'
-                          }`}
-                        >
-                          {tier.rewardPlaceholder}
-                        </p>
+                        {tier.prizeAmount ? (
+                          <>
+                            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                              {tier.prizeSublabel}
+                            </p>
+                            <p className="mt-1 text-3xl font-bold tracking-tight text-[var(--gold-bright)]">
+                              {tier.prizeAmount}
+                            </p>
+                          </>
+                        ) : (
+                          <>
+                            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                              Merit Honor
+                            </p>
+                            <p className="mt-1 text-lg font-bold tracking-tight text-[var(--gold-bright)]">
+                              {tier.prizeSublabel}
+                            </p>
+                          </>
+                        )}
                       </div>
 
                       <ul className="mt-6 space-y-3">
