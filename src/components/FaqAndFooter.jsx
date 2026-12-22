@@ -13,7 +13,121 @@ import SectionHeader from './SectionHeader';
 import { AkuveeraLogo, MyCityCouponsLogo, InstagramIcon } from './BrandLogos';
 import { FAQ_ITEMS, NAV_LINKS } from '../data/campaignData';
 
-export default function FaqAndFooter({ onOpenCreatorKit }) {
+const CURRENT_YEAR = new Date().getFullYear();
+
+export function Footer() {
+  return (
+    <footer id="contact" className="bg-[#070709] border-t border-[var(--border-gold)]/40 text-[var(--text-ivory)] pt-16 pb-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-[var(--border-dark)]">
+          {/* Primary Brand Column: My City Coupons */}
+          <div className="lg:col-span-5 space-y-5 min-w-0">
+            <div className="inline-flex max-w-full items-center rounded-lg border border-[var(--gold)]/60 bg-gradient-to-r from-[#F7EED6] to-[#EFE0B5] px-4 py-2.5 shadow-[0_4px_16px_rgba(212,175,55,0.18)]">
+              <MyCityCouponsLogo className="h-9 sm:h-10 lg:h-11" />
+            </div>
+            <p className="text-sm leading-relaxed text-[var(--text-muted)] max-w-md">
+              The <strong className="text-[var(--text-ivory)]">Vizag Creator Contest</strong>{' '}
+              is a city-level creative campaign spotlighting Visakhapatnam’s digital
+              storytellers and promoting{' '}
+              <strong className="text-[var(--gold-bright)]">My City Coupons</strong>.
+            </p>
+
+            <ul className="space-y-2.5 text-sm text-[var(--text-muted)]">
+              <li className="flex items-center gap-2.5">
+                <MapPin className="h-4 w-4 text-[var(--gold)] shrink-0" />
+                <span>Visakhapatnam, Andhra Pradesh, India</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <InstagramIcon className="h-4 w-4 text-[var(--gold)] shrink-0" />
+                <span>Instagram: @MyCityCoupons</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Hash className="h-4 w-4 text-[var(--gold)] shrink-0" />
+                <span>Campaign Tag: #MyCityCouponsVizag</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Mail className="h-4 w-4 text-[var(--gold)] shrink-0" />
+                <span>Official Campaign Email: To Be Announced (Phase 2)</span>
+              </li>
+            </ul>
+          </div>
+
+          {/* Quick Navigation Column */}
+          <div className="lg:col-span-3 min-w-0">
+            <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--gold)]">
+              Campaign Sections
+            </h3>
+            <ul className="mt-4 space-y-2.5">
+              {NAV_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="text-sm font-medium text-[var(--text-muted)] hover:text-[var(--gold-bright)] transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a
+                  href="#special-awards"
+                  className="text-sm font-medium text-[var(--text-muted)] hover:text-[var(--gold-bright)] transition-colors"
+                >
+                  Special Awards
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#faq"
+                  className="text-sm font-medium text-[var(--text-muted)] hover:text-[var(--gold-bright)] transition-colors"
+                >
+                  FAQ
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Technology Partner Column: Akuveera Technologies */}
+          <div className="md:col-span-2 lg:col-span-4 lg:border-l lg:border-[var(--border-dark)] lg:pl-8 pt-6 md:pt-8 lg:pt-0 border-t border-[var(--border-dark)] lg:border-t-0 min-w-0">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--gold)]">
+              Technology Partner
+            </p>
+            <div className="mt-4 inline-flex max-w-full items-center rounded-lg border border-[var(--gold)]/60 bg-gradient-to-r from-[#F7EED6] to-[#EFE0B5] px-4 py-2.5 shadow-[0_4px_16px_rgba(212,175,55,0.18)]">
+              <AkuveeraLogo className="h-7 sm:h-8" />
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-[var(--text-muted)] max-w-sm">
+              Platform engineering, campaign architecture, and digital ecosystem
+              operations powered by{' '}
+              <span className="font-medium text-[var(--text-ivory)]">
+                Akuveera Technologies Pvt Ltd
+              </span>
+              .
+            </p>
+            <p className="mt-4 inline-block rounded-md border border-[var(--border-gold)] bg-[var(--gold-soft)] px-3 py-1.5 text-xs font-medium text-[var(--gold-bright)]">
+              Phase 1 Static Prototype
+            </p>
+          </div>
+        </div>
+
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
+          <p>
+            © {CURRENT_YEAR} My City Coupons — Vizag Creator Contest.
+            Technology Partner: Akuveera Technologies Pvt Ltd.
+          </p>
+          <a
+            href="#hero"
+            className="inline-flex items-center gap-1.5 font-medium text-[var(--gold-bright)] hover:text-white transition-colors"
+          >
+            Back to Top
+            <ArrowUp className="h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export default function FaqAndFooter({ onOpenCreatorKit, includeFooter = true }) {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
@@ -151,113 +265,7 @@ export default function FaqAndFooter({ onOpenCreatorKit }) {
       </section>
 
       {/* SECTION 12: LUXURY BLACK & GOLD FOOTER */}
-      <footer id="contact" className="bg-[#070709] border-t border-[var(--border-gold)]/40 text-[var(--text-ivory)] pt-16 pb-10">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-[var(--border-dark)]">
-            {/* Primary Brand Column: My City Coupons */}
-            <div className="lg:col-span-5 space-y-5 min-w-0">
-              <div className="inline-flex max-w-full items-center rounded-lg border border-[var(--gold)]/60 bg-gradient-to-r from-[#F7EED6] to-[#EFE0B5] px-4 py-2.5 shadow-[0_4px_16px_rgba(212,175,55,0.18)]">
-                <MyCityCouponsLogo className="h-9 sm:h-10 lg:h-11" />
-              </div>
-              <p className="text-sm leading-relaxed text-[var(--text-muted)] max-w-md">
-                The <strong className="text-[var(--text-ivory)]">Vizag Creator Contest</strong>{' '}
-                is a city-level creative campaign spotlighting Visakhapatnam’s digital
-                storytellers and promoting{' '}
-                <strong className="text-[var(--gold-bright)]">My City Coupons</strong>.
-              </p>
-
-              <ul className="space-y-2.5 text-sm text-[var(--text-muted)]">
-                <li className="flex items-center gap-2.5">
-                  <MapPin className="h-4 w-4 text-[var(--gold)] shrink-0" />
-                  <span>Visakhapatnam, Andhra Pradesh, India</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <InstagramIcon className="h-4 w-4 text-[var(--gold)] shrink-0" />
-                  <span>Instagram: @MyCityCoupons</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Hash className="h-4 w-4 text-[var(--gold)] shrink-0" />
-                  <span>Campaign Tag: #MyCityCouponsVizag</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Mail className="h-4 w-4 text-[var(--gold)] shrink-0" />
-                  <span>Official Campaign Email: To Be Announced (Phase 2)</span>
-                </li>
-              </ul>
-            </div>
-
-            {/* Quick Navigation Column */}
-            <div className="lg:col-span-3 min-w-0">
-              <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--gold)]">
-                Campaign Sections
-              </h3>
-              <ul className="mt-4 space-y-2.5">
-                {NAV_LINKS.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      className="text-sm font-medium text-[var(--text-muted)] hover:text-[var(--gold-bright)] transition-colors"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-                <li>
-                  <a
-                    href="#special-awards"
-                    className="text-sm font-medium text-[var(--text-muted)] hover:text-[var(--gold-bright)] transition-colors"
-                  >
-                    Special Awards
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#faq"
-                    className="text-sm font-medium text-[var(--text-muted)] hover:text-[var(--gold-bright)] transition-colors"
-                  >
-                    FAQ
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            {/* Technology Partner Column: Akuveera Technologies */}
-            <div className="md:col-span-2 lg:col-span-4 lg:border-l lg:border-[var(--border-dark)] lg:pl-8 pt-6 md:pt-8 lg:pt-0 border-t border-[var(--border-dark)] lg:border-t-0 min-w-0">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--gold)]">
-                Technology Partner
-              </p>
-              <div className="mt-4 inline-flex max-w-full items-center rounded-lg border border-[var(--gold)]/60 bg-gradient-to-r from-[#F7EED6] to-[#EFE0B5] px-4 py-2.5 shadow-[0_4px_16px_rgba(212,175,55,0.18)]">
-                <AkuveeraLogo className="h-7 sm:h-8" />
-              </div>
-              <p className="mt-4 text-sm leading-relaxed text-[var(--text-muted)] max-w-sm">
-                Platform engineering, campaign architecture, and digital ecosystem
-                operations powered by{' '}
-                <span className="font-medium text-[var(--text-ivory)]">
-                  Akuveera Technologies Pvt Ltd
-                </span>
-                .
-              </p>
-              <p className="mt-4 inline-block rounded-md border border-[var(--border-gold)] bg-[var(--gold-soft)] px-3 py-1.5 text-xs font-medium text-[var(--gold-bright)]">
-                Phase 1 Static Prototype
-              </p>
-            </div>
-          </div>
-
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
-            <p>
-              © {new Date().getFullYear()} My City Coupons — Vizag Creator Contest.
-              Technology Partner: Akuveera Technologies Pvt Ltd.
-            </p>
-            <a
-              href="#hero"
-              className="inline-flex items-center gap-1.5 font-medium text-[var(--gold-bright)] hover:text-white transition-colors"
-            >
-              Back to Top
-              <ArrowUp className="h-3.5 w-3.5" />
-            </a>
-          </div>
-        </div>
-      </footer>
+      {includeFooter && <Footer />}
     </>
   );
 }

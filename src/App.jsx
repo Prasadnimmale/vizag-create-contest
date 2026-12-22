@@ -5,22 +5,33 @@ import AboutSections from './components/AboutSections';
 import ChallengeSections from './components/ChallengeSections';
 import PrizesAndAwards from './components/PrizesAndAwards';
 import GalleryAndKit from './components/GalleryAndKit';
-import FaqAndFooter from './components/FaqAndFooter';
+import FaqAndFooter, { Footer } from './components/FaqAndFooter';
 import CreatorKitPage from './components/CreatorKitPage';
 
-export default function App() {
-  const [pathname, setPathname] = useState(() => window.location.pathname);
+function normalizePath(path) {
+  if (!path) return '/';
+  const clean = path.split('?')[0].split('#')[0];
+  return clean.length > 1 && clean.endsWith('/') ? clean.slice(0, -1) : clean;
+}
+
+export default function App({ initialPath = '/' }) {
+  const [pathname, setPathname] = useState(() =>
+    typeof window !== 'undefined'
+      ? normalizePath(window.location.pathname)
+      : normalizePath(initialPath)
+  );
 
   useEffect(() => {
-    const onPopState = () => setPathname(window.location.pathname);
+    const onPopState = () => setPathname(normalizePath(window.location.pathname));
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   const navigate = useCallback((toPath, hash = '') => {
-    const targetUrl = hash ? `${toPath}${hash}` : toPath;
+    const normalized = normalizePath(toPath);
+    const targetUrl = hash ? `${normalized}${hash}` : normalized;
     window.history.pushState({}, '', targetUrl);
-    setPathname(toPath);
+    setPathname(normalized);
 
     if (hash) {
       setTimeout(() => {
@@ -47,10 +58,14 @@ export default function App() {
             <ChallengeSections onOpenCreatorKit={() => navigate('/creator-kit')} />
             <PrizesAndAwards />
             <GalleryAndKit />
-            <FaqAndFooter onOpenCreatorKit={() => navigate('/creator-kit')} />
+            <FaqAndFooter
+              onOpenCreatorKit={() => navigate('/creator-kit')}
+              includeFooter={false}
+            />
           </>
         )}
       </main>
+      {!isCreatorKitPage && <Footer />}
     </div>
   );
 }
