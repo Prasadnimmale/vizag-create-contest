@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vizagcreatorscontest.akuveeratech.com/sitemap.xml
