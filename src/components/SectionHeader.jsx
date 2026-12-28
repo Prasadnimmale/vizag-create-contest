@@ -6,6 +6,7 @@ export default function SectionHeader({
   highlight,
   description,
   align = 'left',
+  headingTag: HeadingTag = 'h2',
 }) {
   const isCentered = align === 'center';
 
@@ -24,12 +25,12 @@ export default function SectionHeader({
         </div>
       )}
 
-      <h2 className="text-[26px] sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight leading-[1.15] text-[var(--text-ivory)]">
+      <HeadingTag className="text-[26px] sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight leading-[1.15] text-[var(--text-ivory)]">
         {title}{' '}
         {highlight && (
           <span className="text-[var(--gold)]">{highlight}</span>
         )}
-      </h2>
+      </HeadingTag>
 
       {description && (
         <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg font-normal leading-relaxed text-[var(--text-muted)]">

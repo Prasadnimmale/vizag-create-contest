@@ -228,7 +228,7 @@ export default function FaqAndFooter({ onOpenCreatorKit, includeFooter = true })
 
               <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-4">
                 <a
-                  href="/creator-kit"
+                  href="/creator-kit/"
                   onClick={(e) => {
                     if (onOpenCreatorKit) {
                       e.preventDefault();

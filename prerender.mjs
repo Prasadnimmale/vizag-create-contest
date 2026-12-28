@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { formatSsrHtml } from './formatSsrHtml.mjs';
+import { applyRouteSeo } from './seo.mjs';
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 const SSR_DIR = path.resolve(process.cwd(), 'dist-ssr');
@@ -18,7 +19,8 @@ async function prerender() {
   for (const route of ROUTES) {
     const { html: appHtml } = render(route);
     const formattedHtml = formatSsrHtml(appHtml, 6);
-    const renderedHtml = template.replace('<!--ssr-outlet-->', formattedHtml);
+    const seoTemplate = applyRouteSeo(template, route);
+    const renderedHtml = seoTemplate.replace('<!--ssr-outlet-->', formattedHtml);
 
     if (route === '/') {
       fs.writeFileSync(templatePath, renderedHtml, 'utf-8');

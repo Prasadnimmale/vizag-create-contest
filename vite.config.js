@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 import { formatSsrHtml } from './formatSsrHtml.mjs';
+import { applyRouteSeo } from './seo.mjs';
 
 /**
  * Lightweight Vite Dev SSR Plugin
@@ -38,8 +39,9 @@ function viteDevSsrPlugin() {
             const { render } = await server.ssrLoadModule('/src/entry-server.jsx');
             const { html: appHtml } = render(pathname);
             const formattedHtml = formatSsrHtml(appHtml, 6);
+            const seoTemplate = applyRouteSeo(template, pathname);
 
-            const finalHtml = template.replace('<!--ssr-outlet-->', formattedHtml);
+            const finalHtml = seoTemplate.replace('<!--ssr-outlet-->', formattedHtml);
             res.statusCode = 200;
             res.setHeader('Content-Type', 'text/html; charset=utf-8');
             res.end(finalHtml);

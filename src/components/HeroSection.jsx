@@ -51,7 +51,7 @@ export default function HeroSection({ onOpenCreatorKit }) {
           {/* Primary & Secondary CTAs */}
           <div className="animate-hero-cta mt-7 sm:mt-9 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
             <a
-              href="/creator-kit"
+              href="/creator-kit/"
               onClick={(e) => {
                 if (onOpenCreatorKit) {
                   e.preventDefault();

@@ -1,0 +1,12 @@
+# Canonical HTTPS and trailing-slash redirects for Apache hosting.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Force HTTPS for all requests (handles direct Apache and reverse-proxy setups).
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://vizagcreatorscontest.akuveeratech.com%{REQUEST_URI} [R=301,L]
+
+  # Serve the canonical URL for the Creator Kit page without a redirect chain.
+  RewriteRule ^creator-kit$ https://vizagcreatorscontest.akuveeratech.com/creator-kit/ [R=301,L]
+</IfModule>

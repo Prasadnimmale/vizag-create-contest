@@ -130,6 +130,7 @@ export default function CreatorKitPage({ onBackHome }) {
               title="Creator"
               highlight="Kit"
               description="Everything creators need to align their reels with the official My City Coupons Vizag Creator Contest guidelines."
+              headingTag="h1"
             />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
