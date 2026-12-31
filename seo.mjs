@@ -10,7 +10,7 @@ export const SEO_ROUTES = {
     canonical: `${SITE_ORIGIN}/`,
     title: 'Vizag Creator Contest | My City Coupons × Akuveera Technologies',
     description:
-      'My City Coupons Vizag Creator Contest, with Akuveera Technologies Pvt Ltd as official technology partner. One city. Countless creators. Showcase your creativity and get recognized.',
+      'Join the My City Coupons Vizag Creator Contest by My City Coupons, with Akuveera Technologies as the official technology partner. Showcase your creativity!',
     ogImage: `${SITE_ORIGIN}/images/hero-vizag.jpg`,
     ogImageAlt: 'Vizag Creator Contest — My City Coupons × Akuveera Technologies',
   },
